@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nexsora-ai.138-197-235-123.nip.io/sitemap.xml
+Sitemap: https://mamirmahdi387-byte.github.io/sitemap.xml

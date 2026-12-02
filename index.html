@@ -1298,7 +1298,8 @@ function authMsg(text) { if (els.authMsg) els.authMsg.textContent = text || ""; 
 
 function decodeJwtPayload(token) {
   try {
-    const b = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    let b = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    b += "=".repeat((4 - (b.length % 4)) % 4);
     return JSON.parse(decodeURIComponent(atob(b).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join("")));
   } catch { return null; }
 }

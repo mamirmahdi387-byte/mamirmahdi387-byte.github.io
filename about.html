@@ -29,8 +29,8 @@
 </script>
 <style>
   :root{
-    --bg:#040507; --panel:#0a0d13; --line:#171d28; --text:#eef1f7; --muted:#8b94a8;
-    --v:#7c5cff; --c:#22d3ee;
+    --bg:#05070c; --panel:#0a0f18; --line:rgba(255,255,255,.1); --text:#eef6ff; --muted:#9fb0c4;
+    --v:#00e5ff; --c:#c8ff3d;
     --font:"Vazirmatn","Segoe UI",Tahoma,system-ui,sans-serif;
   }
   *{box-sizing:border-box}
@@ -40,16 +40,16 @@
   header{position:sticky;top:0;z-index:20;background:rgba(4,5,7,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
   .nav{display:flex;align-items:center;gap:12px;min-height:62px;flex-wrap:wrap}
   .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.12em;direction:ltr}
-  .dot{width:26px;height:26px;border-radius:9px;background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#7c5cff);box-shadow:0 0 18px rgba(124,92,255,.6)}
+  .dot{width:26px;height:26px;border-radius:9px;background:conic-gradient(from 140deg,#00e5ff,#c8ff3d,#00e5ff);box-shadow:0 0 18px rgba(0,229,255,.42)}
   .nav .sp{flex:1}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid var(--line);background:#0b0e15;color:#cfd6e6}
   .btn:hover{border-color:#2a3140;background:#10141d}
-  .btn.primary{background:linear-gradient(135deg,#8a6bff,#4f37e0 60%,#22d3ee 170%);border:0;color:#fff;box-shadow:0 10px 30px rgba(124,92,255,.35)}
+  .btn.primary{background:linear-gradient(135deg,#00e5ff,#61f4d0 55%,#c8ff3d 150%);border:0;color:#031018;box-shadow:0 10px 30px rgba(0,229,255,.22)}
   .hero{padding:68px 0 48px;text-align:center;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-30% -10% auto;height:520px;background:radial-gradient(circle at 50% 0,rgba(124,92,255,.28),transparent 62%);pointer-events:none}
-  .tag{display:inline-block;font-size:11.5px;letter-spacing:.18em;color:#a89bff;border:1px solid rgba(124,92,255,.35);background:rgba(124,92,255,.10);padding:5px 12px;border-radius:999px;margin-bottom:18px;direction:ltr}
+  .hero::before{content:"";position:absolute;inset:-30% -10% auto;height:520px;background:radial-gradient(circle at 50% 0,rgba(0,229,255,.18),transparent 62%);pointer-events:none}
+  .tag{display:inline-block;font-size:11.5px;letter-spacing:.18em;color:#bff7ff;border:1px solid rgba(0,229,255,.28);background:rgba(0,229,255,.08);padding:5px 12px;border-radius:999px;margin-bottom:18px;direction:ltr}
   h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.3;margin:0 0 14px;letter-spacing:-.5px}
-  h1 span{background:linear-gradient(92deg,#fff,#b9a9ff 48%,#79e3f2);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 span{background:linear-gradient(92deg,#fff,#bff7ff 48%,#c8ff3d);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{color:var(--muted);font-size:clamp(14px,2.4vw,17px);max-width:62ch;margin:0 auto 26px}
   .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:14px 0 46px}
@@ -62,7 +62,7 @@
   .panel p{color:var(--muted);font-size:13.5px;margin:0 0 10px}
   .steps{display:grid;gap:10px;margin:16px 0 4px;padding:0;list-style:none;counter-reset:s}
   .steps li{counter-increment:s;background:#080b11;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#c9d1e0}
-  .steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(124,92,255,.18);color:#c4b8ff;font-size:12px;margin-left:8px}
+  .steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(0,229,255,.14);color:#dffbff;font-size:12px;margin-left:8px}
   .faq{display:grid;gap:10px;margin-bottom:54px}
   details{background:#080b11;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
   summary{cursor:pointer;font-size:13.5px;font-weight:600}

@@ -134,7 +134,7 @@ a{color:inherit}
 .eyebrow{font-size:12px;color:var(--muted2);letter-spacing:.04em;margin-bottom:8px}
 .empty h1{font-size:28px;font-weight:600;margin:0 0 24px;line-height:1.3}
 .empty p{color:var(--muted);font-size:15px;margin:0 0 20px;max-width:520px}
-.engine-cards,.engine-badges,.world-launch,.personas{display:none !important}
+.engine-badges,.world-launch,.personas{display:none !important}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:680px}
 .chips button,.chip{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:999px;font-size:13px}
 .chips button:hover,.chip:hover{background:#ffffff0d}
@@ -239,6 +239,17 @@ dialog::backdrop{background:#0008}
 .auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted2);font-size:12px;margin:4px 0 14px}
 .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
 
+/* model dock */
+.model-dock{width:min(768px,100%);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.model-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:13px;transition:background .15s,border-color .15s,color .15s}
+.model-chip b{font-weight:600;color:inherit}
+.model-chip small{font-size:10.5px;color:var(--muted2);display:none}
+.model-chip:hover{background:#ffffff0d;color:var(--text)}
+.model-chip.on{background:#ffffff14;border-color:#ffffff26;color:var(--text)}
+.model-chip.on small{display:inline}
+.m-dot{width:8px;height:8px;border-radius:50%;background:var(--c,#10a37f);box-shadow:0 0 10px color-mix(in srgb,var(--c,#10a37f) 60%,transparent);flex:0 0 8px}
+@media (max-width:600px){.model-dock{gap:2px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:0 2px 2px;scrollbar-width:none}.model-dock::-webkit-scrollbar{display:none}.model-chip{padding:7px 10px;font-size:12.5px;white-space:nowrap}.model-chip small{display:none !important}}
+
 </style>
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="apple-touch-icon" href="/icon.svg" />
@@ -317,7 +328,6 @@ dialog::backdrop{background:#0008}
         <button data-prompt="این متن را به انگلیسی ترجمه کن: ">ترجمه</button>
         <button data-prompt="یک برنامه روزانه ساده برای درس خواندن بچین">برنامه‌ریزی</button>
       </div>
-      <div class="engine-cards hidden" id="engineCards"></div>
       <button type="button" class="world-launch hidden" id="worldBtn"><span class="world-pulse"></span><b></b><small></small></button>
       <div class="engine-badges hidden"></div>
       <div class="personas hidden" id="personas">
@@ -331,6 +341,12 @@ dialog::backdrop{background:#0008}
     </div>
 
     <div class="composer-wrap">
+      <div class="model-dock" id="engineCards" aria-label="انتخاب مدل هوش مصنوعی">
+        <button type="button" class="model-chip on" data-provider="free" data-model="openai-fast"><span class="m-dot" style="--c:#10a37f"></span><b>ChatGPT</b><small>سریع</small></button>
+        <button type="button" class="model-chip" data-provider="puter" data-model="anthropic:anthropic/claude-sonnet-5"><span class="m-dot" style="--c:#d97757"></span><b>Claude</b><small>دقیق</small></button>
+        <button type="button" class="model-chip" data-provider="puter" data-model="google:google/gemini-3.5-flash"><span class="m-dot" style="--c:#4285f4"></span><b>Gemini</b><small>سریع</small></button>
+        <button type="button" class="model-chip" data-provider="puter" data-model="deepseek:deepseek/deepseek-v4-pro"><span class="m-dot" style="--c:#4d6bfe"></span><b>DeepSeek</b><small>تحلیل</small></button>
+      </div>
       <div class="mode-bar" id="modeBar">
         <button type="button" class="mode active" data-mode="chat">💬 چت</button>
         <button type="button" class="mode" data-mode="study">🎓 درس</button>

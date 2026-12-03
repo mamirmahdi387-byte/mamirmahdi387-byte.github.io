@@ -64,6 +64,7 @@ a{color:inherit}
 .brand-text small{font-size:10.5px;color:var(--muted2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon-btn{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--muted);display:grid;place-items:center;flex:0 0 auto}
 .icon-btn:hover{background:var(--hover);color:var(--text)}
+.icon-btn.rec{color:#ff8a8a;background:rgba(248,113,113,.12)}
 .sidebar-close{display:none;margin-inline-start:auto}
 .new-chat{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text);font-size:14px}
 .new-chat:hover{background:var(--hover)}
@@ -119,11 +120,37 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .messages > div.user .content{background:var(--surface2);padding:10px 15px;border-radius:18px}
 .content p{margin:0 0 12px}
 .content p:last-child{margin-bottom:0}
+.content h1,.content h2,.content h3{margin:20px 0 9px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.content h1{font-size:22px}
+.content h2{font-size:19px}
+.content h3{font-size:17px}
+.content h1:first-child,.content h2:first-child,.content h3:first-child{margin-top:0}
+.content blockquote{margin:12px 0;padding:2px 0 2px 13px;border-inline-start:3px solid #555;color:#cfcfcf}
+.content hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 .content pre{background:#171717;color:#e6e6e6;border-radius:10px;padding:14px;overflow:auto;border:1px solid var(--border)}
 .content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
 .content :not(pre)>code{background:rgba(255,255,255,.08);padding:.15em .4em;border-radius:5px}
-.content ul,.content ol{padding-inline-start:24px}
+.content ul,.content ol{padding-inline-start:24px;margin:8px 0}
+.content li{margin:4px 0}
 .content a{color:#8ab4f8;text-decoration:underline;text-underline-offset:3px}
+.content table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--border);padding:7px 9px;text-align:start}
+.content th{background:rgba(255,255,255,.04);font-weight:600}
+.content .md-img-link{display:inline-block;max-width:100%;margin:8px 0}
+.content .md-img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--border)}
+.math{font-family:\"Cambria Math\",\"STIX Two Math\",\"Times New Roman\",serif;direction:ltr;unicode-bidi:isolate;display:inline-block;line-height:1.55;white-space:nowrap;vertical-align:middle}
+.math-block{display:block;text-align:center;margin:14px 0;padding:7px 2px;overflow-x:auto;white-space:nowrap}
+.math sup,.math sub{font-size:.72em;line-height:0}
+.math .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em}
+.math .frac .num{border-bottom:1px solid currentColor;padding:0 .28em}
+.math .frac .den{padding:0 .28em}
+.math .sqrt{display:inline-flex;align-items:flex-start;border-top:1px solid currentColor;padding-top:1px;margin:0 .12em}
+.math .sqrt .root{font-size:.62em;margin-inline-end:2px;transform:translateY(-.12em)}
+.math .sqrt .radicand{padding:0 .12em}
+.math .vec{position:relative;display:inline-block;padding-top:.05em}
+.math .vec::after{content:\"→\";position:absolute;left:50%;top:-.72em;transform:translateX(-50%);font-size:.72em}
+.math .over{border-top:1px solid currentColor;padding-top:1px;display:inline-block}
+.math-text{font-family:inherit;font-style:normal}
 .code-block{background:#171717;border:1px solid var(--border);border-radius:10px;margin:12px 0;overflow:hidden}
 .code-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}
 .copy-btn{background:transparent;border:0;color:var(--muted);font-size:12px;padding:4px 7px;border-radius:6px}
@@ -162,7 +189,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .chips button:hover,.chip:hover{background:var(--hover)}
 
 /* Composer */
-.composer-wrap{display:flex;flex-direction:column;padding:0 16px 16px;background:var(--bg)}
+.composer-wrap{display:flex;flex-direction:column;padding:0 16px calc(16px + env(safe-area-inset-bottom));background:var(--bg)}
 .mode-bar{display:none}
 .img-opts{width:min(768px,100%);margin:0 auto 8px;display:flex;flex-direction:column;gap:6px}
 .img-opts-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -173,8 +200,15 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .attach-meta{flex:1;min-width:0}
 .attach-meta strong{display:block;font-size:13px}
 .attach-meta span{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.composer{width:min(768px,100%);margin:0 auto;display:flex;align-items:flex-end;gap:5px;background:var(--surface2);border:1px solid transparent;border-radius:26px;padding:9px 10px 9px 12px}
+.composer{position:relative;width:min(768px,100%);margin:0 auto;display:flex;align-items:flex-end;gap:5px;background:var(--surface2);border:1px solid transparent;border-radius:26px;padding:9px 10px 9px 12px}
 .composer:focus-within{border-color:var(--border2)}
+.composer-menu{position:absolute;bottom:calc(100% + 8px);inset-inline-start:0;width:280px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px;box-shadow:0 16px 50px rgba(0,0,0,.55);z-index:40}
+.composer-menu-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 9px;border:0;border-radius:9px;background:transparent;color:var(--text);text-align:start}
+.composer-menu-item:hover{background:var(--hover)}
+.cmi{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:grid;place-items:center;flex:0 0 32px;color:var(--text)}
+.composer-menu-item>span:last-child{display:flex;flex-direction:column;gap:1px;min-width:0}
+.composer-menu-item b{font-size:13.5px;font-weight:500;line-height:1.35}
+.composer-menu-item small{font-size:11.5px;color:var(--muted2);line-height:1.4}
 .composer .icon-btn{width:34px;height:34px;flex:0 0 34px;border-radius:50%}
 .attach-btn,.composer .icon-btn{color:var(--muted)}
 #input{flex:1;background:transparent;border:0;outline:none;color:var(--text);font-size:16px;line-height:24px;padding:5px 0;resize:none;max-height:200px;min-height:24px}
@@ -310,7 +344,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #6b7f78;outline-offset:2p
   .message.user .content,.msg.user .content{max-width:86%}
   .empty h1{font-size:25px}
   .chips{grid-template-columns:1fr;max-width:420px}
-  .composer-wrap{padding:0 8px 10px}
+  .composer-wrap{padding:0 8px calc(10px + env(safe-area-inset-bottom))}
   .composer{border-radius:22px;padding:8px 9px 8px 10px}
   .arena-grid,.live-cards{grid-template-columns:1fr}
   .editor-inner{padding:14px}
@@ -457,6 +491,28 @@ button:focus-visible,a:focus-visible{outline:2px solid #6b7f78;outline-offset:2p
         <button type="button" class="stop-btn hidden" id="stopBtn" aria-label="توقف">
           <svg viewBox="0 0 24 24" width="16" height="16"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>
         </button>
+        <div class="composer-menu hidden" id="composerMenu" role="menu" aria-label="ابزارها">
+          <button type="button" class="composer-menu-item" role="menuitem" data-tool="file">
+            <span class="cmi"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span>
+            <span><b>افزودن عکس یا فایل</b><small>تحلیل و ویرایش</small></span>
+          </button>
+          <button type="button" class="composer-menu-item" role="menuitem" data-tool="image">
+            <span class="cmi"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/><path d="m21 15-5-5L5 20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span>
+            <span><b>ساخت عکس</b><small>استودیو تصویر</small></span>
+          </button>
+          <button type="button" class="composer-menu-item" role="menuitem" data-tool="search">
+            <span class="cmi"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="m20 20-4.3-4.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span><b>جستجو در وب</b><small>پاسخ با منابع</small></span>
+          </button>
+          <button type="button" class="composer-menu-item" role="menuitem" data-tool="study">
+            <span class="cmi"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></span>
+            <span><b>حالت درس</b><small>معلم قدم‌به‌قدم</small></span>
+          </button>
+          <button type="button" class="composer-menu-item" role="menuitem" data-tool="arena">
+            <span class="cmi"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="8" height="16" rx="1.5" stroke="currentColor" stroke-width="1.7" fill="none"/><rect x="13" y="4" width="8" height="16" rx="1.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></span>
+            <span><b>آرنا</b><small>مقایسهٔ چند مدل</small></span>
+          </button>
+        </div>
       </form>
       <div class="model-dock" id="engineCards" aria-label="انتخاب مدل هوش مصنوعی">
         <button type="button" class="model-chip on" data-provider="free" data-model="openai-fast"><span class="m-dot" style="--c:#10a37f"></span><b>ChatGPT</b><small>سریع</small></button>
@@ -3606,7 +3662,38 @@ function boot() {
   initEditor();
   initMic();
   initVoice();
-  if (els.attachBtn) els.attachBtn.onclick = () => els.fileInput.click();
+  const composerMenu = $("#composerMenu");
+  if (els.attachBtn) {
+    els.attachBtn.setAttribute("aria-expanded", "false");
+    els.attachBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (!composerMenu) { els.fileInput.click(); return; }
+      const hidden = composerMenu.classList.toggle("hidden");
+      els.attachBtn.setAttribute("aria-expanded", String(!hidden));
+    };
+  }
+  if (composerMenu) {
+    composerMenu.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-tool]");
+      if (!item) return;
+      composerMenu.classList.add("hidden");
+      els.attachBtn.setAttribute("aria-expanded", "false");
+      if (item.dataset.tool === "file") { els.fileInput.click(); return; }
+      setMode(item.dataset.tool);
+      els.input.focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (composerMenu.classList.contains("hidden")) return;
+      if (composerMenu.contains(e.target) || els.attachBtn.contains(e.target)) return;
+      composerMenu.classList.add("hidden");
+      els.attachBtn.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || composerMenu.classList.contains("hidden")) return;
+      composerMenu.classList.add("hidden");
+      els.attachBtn.setAttribute("aria-expanded", "false");
+    });
+  }
   if (els.attachClear) els.attachClear.onclick = (e) => { e.stopPropagation(); hideAttach(); };
   if (els.docClear) els.docClear.onclick = (e) => { e.stopPropagation(); hideDoc(); };
   if (els.attachPreview) els.attachPreview.onclick = (e) => {

@@ -1,5 +1,5 @@
 /* Nexsora AI service worker — network-first so UI updates are never stale */
-const VERSION = "ainexora-v14";
+const VERSION = "ainexora-v15";
 const SHELL = [
   "/",
   "/download.html",
